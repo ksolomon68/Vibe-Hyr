@@ -114,7 +114,7 @@ export function Navbar() {
   return (
     <>
       <nav className={cn('navbar', scrolled ? 'shadow-[0_4px_24px_rgba(0,0,0,0.4)]' : '')}>
-        <div className="flex items-center h-[68px] px-6 md:px-14 gap-6">
+        <div className="flex items-center justify-between h-[68px] px-4 lg:px-6 xl:px-10 max-w-[1440px] mx-auto gap-3 lg:gap-4 xl:gap-6">
 
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
@@ -123,21 +123,21 @@ export function Navbar() {
               alt="Vibe Hyr"
               width={160}
               height={48}
-              className="object-contain h-10 w-auto"
+              className="object-contain h-8 lg:h-9 xl:h-10 w-auto"
               priority
             />
           </Link>
 
           {/* ── Desktop: Discovery nav ─────────────────────────────────────── */}
-          <ul className="hidden md:flex items-center gap-6 xl:gap-8 flex-1 justify-center">
+          <ul className="hidden lg:flex items-center gap-3.5 xl:gap-6 2xl:gap-7 flex-1 justify-center min-w-0">
 
             {/* Static links */}
             {STATIC_LINKS.map(link => (
-              <li key={link.href}>
+              <li key={link.href} className="flex-shrink-0">
                 <Link
                   href={link.href}
                   className={cn(
-                    'font-mono text-[0.62rem] tracking-[0.18em] uppercase transition-colors duration-200 relative pb-1',
+                    'whitespace-nowrap font-mono text-[0.62rem] tracking-[0.1em] xl:tracking-[0.15em] uppercase transition-colors duration-200 relative pb-1',
                     (link.href === '/' ? pathname === '/' : pathname.startsWith(link.href))
                       ? 'text-[var(--orange)] nav-active-dot'
                       : 'text-[var(--grey)] hover:text-[var(--orange)]'
@@ -153,11 +153,11 @@ export function Navbar() {
               const courses = COURSES[key as keyof typeof COURSES]
               const isActive = pathname.startsWith(href)
               return (
-                <li key={key} className="nav-item-group">
+                <li key={key} className="nav-item-group flex-shrink-0">
                   <Link
                     href={href}
                     className={cn(
-                      'font-mono text-[0.62rem] tracking-[0.18em] uppercase transition-colors duration-200 flex items-center gap-1 select-none nav-link',
+                      'whitespace-nowrap font-mono text-[0.62rem] tracking-[0.1em] xl:tracking-[0.15em] uppercase transition-colors duration-200 flex items-center gap-1 select-none nav-link',
                       isActive ? 'text-[var(--orange)]' : 'text-[var(--grey)] hover:text-[var(--orange)]'
                     )}
                   >
@@ -181,18 +181,18 @@ export function Navbar() {
           </ul>
 
           {/* ── Desktop: Right — Auth / Profile utility ────────────────────── */}
-          <div className="hidden md:flex items-center gap-4 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 flex-shrink-0">
 
             {!loggedIn ? (
               /* Logged out */
               <>
                 <Link
                   href="/auth/login"
-                  className="font-mono text-[0.62rem] tracking-[0.18em] uppercase text-[var(--grey)] hover:text-white transition-colors"
+                  className="whitespace-nowrap font-mono text-[0.62rem] tracking-[0.1em] xl:tracking-[0.15em] uppercase text-[var(--grey)] hover:text-white transition-colors"
                 >
                   Log In
                 </Link>
-                <Link href="/auth/signup" className="btn-orange text-sm py-2.5 px-5">
+                <Link href="/auth/signup" className="btn-orange whitespace-nowrap text-xs xl:text-sm py-2 px-3.5 xl:py-2.5 xl:px-5">
                   Join Free
                 </Link>
               </>
@@ -327,7 +327,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile menu toggle */}
-          <div className="md:hidden ml-auto flex items-center gap-3">
+          <div className="lg:hidden ml-auto flex items-center gap-3">
             <button
               onClick={() => setOpen(!open)}
               className="text-[var(--white)]"
@@ -343,7 +343,7 @@ export function Navbar() {
       {/* ── Mobile Menu ───────────────────────────────────────────────────── */}
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black pt-[68px] md:hidden overflow-y-auto overscroll-contain"
+          className="fixed inset-0 z-40 bg-black pt-[68px] lg:hidden overflow-y-auto overscroll-contain"
           role="dialog"
           aria-label="Mobile navigation"
         >
